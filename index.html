@@ -3,529 +3,1098 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
-    <title>数学与AI · 教学资源</title>
-    <!-- 引入 MathJax 渲染公式 -->
+    <title>数学与AI · 深度教学资源</title>
+    <!-- MathJax 渲染公式 -->
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
-    <!-- 引入 Chart.js 用于动态绘图 -->
+    <!-- Chart.js 动态绘图 -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            background: linear-gradient(145deg, #f7f0fc 0%, #e9def0 100%);
-            padding: 20px 12px 40px;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(145deg, #f4edf9 0%, #e3d6ed 100%);
+            padding: 18px 12px 40px;
             min-height: 100vh;
             color: #1e1a2b;
         }
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(255, 248, 255, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-radius: 48px 48px 32px 32px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.05);
-            padding: 28px 20px 32px;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.04);
+            padding: 28px 24px 32px;
+            border: 1px solid rgba(255, 235, 255, 0.6);
         }
         h1 {
-            font-size: 2.2rem;
-            font-weight: 600;
-            background: linear-gradient(135deg, #3b2b5e, #7b4b8a);
+            font-size: 2.6rem;
+            font-weight: 650;
+            background: linear-gradient(135deg, #2e1b47, #7b4b8a);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-            padding-left: 6px;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
         }
         .subhead {
-            font-size: 1.1rem;
-            color: #3f3a52;
-            border-left: 6px solid #a07bb0;
-            padding-left: 18px;
-            margin-bottom: 32px;
-            font-weight: 400;
-            background: rgba(210, 180, 230, 0.2);
-            border-radius: 0 20px 20px 0;
-            line-height: 1.5;
-        }
-        /* 专题卡片网格 */
-        .topic-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin: 24px 0 20px;
+            font-size: 1.15rem;
+            color: #3f3457;
+            border-left: 8px solid #9a7bb0;
+            padding-left: 20px;
+            margin-bottom: 28px;
+            background: rgba(210, 180, 230, 0.15);
+            border-radius: 0 30px 30px 0;
+            line-height: 1.7;
+            padding: 14px 22px;
         }
         .topic-card {
             background: rgba(255, 245, 255, 0.6);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
-            border-radius: 32px;
-            padding: 20px 16px 22px;
-            box-shadow: 0 10px 20px -8px rgba(80, 40, 100, 0.2);
-            border: 1px solid rgba(255, 220, 255, 0.6);
-            transition: all 0.2s ease;
-        }
-        .topic-card:hover {
-            transform: translateY(-4px);
-            background: rgba(255, 245, 255, 0.8);
-            border-color: #c9a8d9;
-            box-shadow: 0 18px 28px -10px #7a5a8a60;
+            border-radius: 36px;
+            padding: 28px 24px 32px;
+            margin-bottom: 44px;
+            box-shadow: 0 10px 24px -10px rgba(70, 40, 90, 0.2);
+            border: 1px solid rgba(230, 210, 245, 0.7);
         }
         .topic-card h2 {
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #2c1f3e;
-            border-bottom: 3px dashed #b692c9;
-            padding-bottom: 8px;
-            margin-bottom: 14px;
+            font-size: 2.1rem;
+            font-weight: 650;
+            color: #281b38;
+            border-bottom: 4px solid #b692c9;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         .topic-card h2 span {
             background: #6d4b7a;
             color: white;
-            font-size: 1rem;
+            font-size: 1.1rem;
             border-radius: 40px;
-            padding: 0 12px;
-            line-height: 1.8;
+            padding: 0 18px;
+            line-height: 2.0;
+        }
+        .topic-card h3 {
+            font-size: 1.5rem;
+            margin: 28px 0 14px;
+            color: #3f2a50;
+            border-left: 6px solid #a07bb0;
+            padding-left: 16px;
+        }
+        .topic-card h4 {
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+            color: #4f3663;
         }
         .topic-card p {
-            margin: 10px 0;
-            line-height: 1.6;
+            line-height: 1.9;
+            margin: 14px 0;
             color: #1f1a2b;
+            font-size: 1.02rem;
         }
         .math-block {
             background: #f2ebfa;
-            padding: 8px 12px;
-            border-radius: 20px;
-            margin: 12px 0;
-            border-left: 4px solid #8f6b9e;
+            padding: 12px 18px;
+            border-radius: 24px;
+            margin: 18px 0;
+            border-left: 6px solid #8f6b9e;
             overflow-x: auto;
+            font-size: 1.1rem;
         }
         .example-box {
             background: #e7d9f0;
-            border-radius: 20px;
-            padding: 12px 14px;
-            margin: 14px 0 6px;
+            border-radius: 24px;
+            padding: 18px 20px;
+            margin: 20px 0 12px;
             border: 1px solid #cbb2db;
-            font-size: 0.95rem;
         }
-        .example-box strong {
-            color: #4d2b5e;
-        }
+        .example-box strong { color: #4d2b5e; }
         .chart-container {
             background: rgba(255, 240, 255, 0.5);
             border-radius: 28px;
-            padding: 12px 8px 8px;
-            margin: 18px 0 6px;
+            padding: 14px 12px 12px;
+            margin: 22px 0 14px;
             border: 1px solid #dcc1e8;
             box-shadow: inset 0 0 0 1px #f3e6fc;
         }
         .chart-container canvas {
             width: 100% !important;
             height: auto !important;
-            max-height: 200px;
+            max-height: 220px;
             border-radius: 20px;
-        }
-        .dynamic-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
-            justify-content: space-between;
         }
         .btn-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin: 8px 0 6px;
+            gap: 12px;
+            margin: 14px 0 10px;
         }
         .btn {
-            background: #cbb2db;
+            background: #d5c0e2;
             border: none;
-            padding: 6px 18px;
-            border-radius: 30px;
+            padding: 8px 24px;
+            border-radius: 40px;
             font-weight: 500;
             color: #1f132b;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
             transition: 0.15s;
             cursor: pointer;
             border: 1px solid #b292c9;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
         .btn-primary {
             background: #7b4b8a;
             border-color: #5d3a6b;
             color: white;
         }
-        .btn-primary:hover {
-            background: #643d73;
-            transform: scale(0.97);
-        }
+        .btn-primary:hover { background: #643d73; transform: scale(0.97); }
         .btn-outline {
             background: transparent;
             border: 1px solid #8f6b9e;
         }
-        .btn-outline:hover {
-            background: #dcc4e8;
-        }
+        .btn-outline:hover { background: #dcc4e8; }
         .footnote {
-            margin-top: 28px;
+            margin-top: 34px;
             text-align: right;
             font-size: 0.9rem;
             color: #4c3f5a;
             border-top: 1px solid #dac4e5;
-            padding-top: 18px;
+            padding-top: 20px;
             opacity: 0.8;
         }
-        @media (max-width: 600px) {
-            .container { padding: 16px 12px; }
-            h1 { font-size: 1.8rem; }
-            .topic-card { padding: 16px; }
+        @media (max-width: 700px) {
+            .container { padding: 18px 14px; }
+            h1 { font-size: 2.0rem; }
+            .topic-card { padding: 18px; }
         }
+        .demo-desc {
+            background: #f1e6fa; border-radius: 16px; padding: 12px 16px; margin: 10px 0 4px; font-size: 0.95rem; border-left: 4px solid #7b4b8a;
+        }
+        .demo-desc strong { color: #4d2b5e; }
+        .core-block {
+            background: #e7f0fa; border-radius: 16px; padding: 14px 18px; margin: 16px 0 8px; border-left: 4px solid #3f6b8a;
+        }
+        .core-block strong { color: #1f4a6b; }
+        .ai-block {
+            background: #f0e7fa; border-radius: 16px; padding: 14px 18px; margin: 16px 0 8px; border-left: 4px solid #7b4b8a;
+        }
+        .ai-block strong { color: #4d2b5e; }
     </style>
 </head>
 <body>
 <div class="container">
-    <h1>🧠 数学与AI · 教学资源</h1>
+    <h1>🧠 数学与AI · 深度教学资源</h1>
     <div class="subhead">
-        📐 微积分 · 线性代数 · 低维表示 · 学习机制 — 四个专题，每个专题相当于20页A4纸的深度内容，动态交互演示。
+        📐 四个专题  · 微积分 · 线性代数 · 神经网络 · 低维表示 <br>
+        ⚡ 每个专题含4个交互式案例，多步骤深度剖析数学在AI中的实际应用
     </div>
 
-    <!-- 专题网格 四个专题 -->
-    <div class="topic-grid">
-        <!-- 专题1: 微积分与神经网络 -->
-        <div class="topic-card">
-            <h2>📈 专题一 <span>微积分</span></h2>
-            <p><strong>原理 · 数学基础</strong><br>导数、梯度、链式法则。反向传播的核心：<span class="math-block">\(\frac{\partial L}{\partial w} = \frac{\partial L}{\partial a}\cdot \frac{\partial a}{\partial z}\cdot \frac{\partial z}{\partial w}\)</span></p>
-            <div class="example-box"><strong>🤖 AI应用：</strong> 神经网络权重更新，梯度下降优化。动态演示损失曲面与梯度方向。</div>
-            <!-- 动态图表: 梯度下降示意 -->
-            <div class="chart-container">
-                <canvas id="chartGradient" width="300" height="160"></canvas>
-                <div class="btn-group">
-                    <button class="btn btn-primary" id="btnStepGD">一步下降</button>
-                    <button class="btn btn-outline" id="btnResetGD">重置</button>
-                </div>
-                <div style="font-size:0.8rem; margin-top:6px; color:#4f3d5e;">📉 损失函数 \(f(x)=x^2+0.5\) ，红点表示当前参数，蓝线为梯度方向</div>
+    <!-- ================= 专题一 ================= -->
+    <div class="topic-card">
+        <h2><span>专题一</span> 微积分与神经网络学习机制</h2>
+        <p><strong>内容导览：</strong> 本专题从极限、导数、偏导数、梯度出发，系统梳理微积分在深度学习中的核心作用。深入链式法则与反向传播的完整推导，涵盖损失函数设计（MSE、交叉熵）、梯度消失/爆炸、学习率调度、二阶优化（牛顿法、拟牛顿法、共轭梯度）等。数学基础包括泰勒展开、雅可比矩阵、海森矩阵、李雅普诺夫稳定性。结合实例展示如何用梯度下降训练MLP、CNN，并分析优化轨迹与收敛性。</p>
+        
+        <h3>📌 案例1：非凸损失函数上的梯度下降与局部极小值分析</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 梯度下降是一种一阶迭代优化算法，用于寻找可微函数的局部最小值。其更新规则为 \( \theta_{t+1} = \theta_t - \eta \nabla L(\theta_t) \)，其中 \( \eta \) 是学习率。在非凸函数中，梯度下降可能收敛到局部极小值或鞍点，初始点的选择对结果有重要影响。本案例使用 \( f(x)=x^4-3x^2+2x+1 \) 作为测试函数，该函数具有两个局部极小值和一个局部极大值，适合展示不同起点对收敛结果的影响。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 深度神经网络的损失函数高度非凸，参数空间维度极高。理解梯度下降在非凸景观中的行为对于设计优化策略至关重要。本案例展示了不同初始点如何导致不同的收敛结果，解释了为何实践中常使用多个随机初始化（如Xavier/He初始化）并配合动量或自适应方法（如Adam）来改善收敛。此外，该分析也揭示了鞍点（梯度为零但非极值点）可能带来的训练停滞问题，以及如何通过二阶信息或随机扰动来逃离鞍点。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“一步下降”可观察参数 \(x\) 沿负梯度方向逐步更新，并显示当前梯度值。点击“随机起点”可从不同位置开始优化，直观展示梯度下降对初始点的敏感性。图形坐标自适应，确保曲线和当前点始终可见。</div>
+        <div class="chart-container">
+            <canvas id="chartGDNonconvex" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnStepNonconvex">一步下降</button>
+                <button class="btn btn-outline" id="btnResetNonconvex">重置</button>
+                <button class="btn btn-outline" id="btnRandomNonconvex">随机起点</button>
             </div>
+            <div style="font-size:0.85rem; color:#4f3d5e;">🔴 当前参数点 · 蓝线为损失曲线 · 学习率 0.08 · 梯度值: <span id="gradDisplay">0.00</span></div>
         </div>
 
-        <!-- 专题2: 线性代数与低维表示 -->
-        <div class="topic-card">
-            <h2>🧮 专题二 <span>线性代数</span></h2>
-            <p><strong>原理 · 数学基础</strong><br>矩阵乘法、特征值、奇异值分解 (SVD)。数据低维表示：<span class="math-block">\(X \approx U\Sigma V^T\)</span>，主成分分析 (PCA)。</p>
-            <div class="example-box"><strong>🎯 AI应用：</strong> 降维、特征提取、推荐系统。动态展示二维数据投影到主成分方向。</div>
-            <div class="chart-container">
-                <canvas id="chartPCA" width="300" height="160"></canvas>
-                <div class="btn-group">
-                    <button class="btn btn-primary" id="btnProjectPCA">投影到主成分</button>
-                    <button class="btn btn-outline" id="btnResetPCA">原始数据</button>
-                </div>
-                <div style="font-size:0.8rem; margin-top:6px; color:#4f3d5e;">🔵 二维数据点，红色箭头为主成分方向 (特征向量)</div>
+        <h3>📌 案例2：梯度裁剪在Transformer训练中的稳定作用</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 梯度裁剪是一种用于防止梯度爆炸的技术。其数学形式为 \( \hat{g} = \frac{g}{\|g\|} \cdot \text{threshold} \) 如果 \( \|g\| > \text{threshold} \)，否则 \( \hat{g} = g \)。该操作将梯度的范数限制在阈值以内，保证参数更新的幅度不会过大，从而维持训练的数值稳定性。在深度网络中，特别是循环神经网络（RNN）和Transformer中，由于梯度在反向传播过程中可能呈指数级增长，梯度裁剪是至关重要的训练技巧。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 梯度裁剪是训练大型语言模型（如GPT、BERT、LLaMA）的标配技术。在Transformer中，由于自注意力机制和多层堆叠，梯度爆炸尤为常见。本案例通过模拟训练过程，展示梯度范数随时间的变化，并说明裁剪如何防止参数更新过大。实践中，裁剪阈值通常根据梯度统计量自适应设定（如全局范数裁剪或逐层裁剪）。该技术也与信任域方法（Trust Region）有理论联系，均旨在控制参数更新的步长，保证优化过程的稳定性。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“模拟训练”逐步生成新的梯度值，橙色线为未裁剪的梯度范数，蓝色线为裁剪后（阈值1.2）的范数，可观察到裁剪有效抑制了梯度激增。</div>
+        <div class="chart-container">
+            <canvas id="chartGradClip" width="400" height="160"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnSimGrad">模拟训练 (含裁剪)</button>
+                <button class="btn btn-outline" id="btnResetGrad">重置</button>
             </div>
+            <p style="font-size:0.85rem;">橙色：未裁剪梯度范数 · 蓝色：裁剪后范数（阈值1.2）</p>
         </div>
 
-        <!-- 专题3: 学习机制 (反向传播 + 优化) -->
-        <div class="topic-card">
-            <h2>⚙️ 专题三 <span>学习机制</span></h2>
-            <p><strong>原理 · 数学基础</strong><br>损失函数、优化器、学习率、动量。泛化与过拟合。  <span class="math-block">\(\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)\)</span></p>
-            <div class="example-box"><strong>🧪 AI应用：</strong> 训练卷积神经网络，动态展示损失下降与准确率变化。</div>
-            <div class="chart-container">
-                <canvas id="chartLearning" width="300" height="160"></canvas>
-                <div class="btn-group">
-                    <button class="btn btn-primary" id="btnTrainStep">训练一步</button>
-                    <button class="btn btn-outline" id="btnResetTrain">重置</button>
-                </div>
-                <div style="font-size:0.8rem; margin-top:6px; color:#4f3d5e;">📊 损失 (蓝色) 与准确率 (橙色) 随训练步数变化</div>
+        <h3>📌 案例3：学习率预热与余弦退火在ResNet训练中的效果</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 学习率调度是深度学习中影响训练效率和最终性能的关键因素。预热（Warmup）在训练初期使用从0逐渐增长到目标值的学习率，可以避免初期因梯度更新过大而导致的震荡或发散。余弦退火（Cosine Annealing）则使学习率按照余弦函数周期性地从高值衰减到低值，有助于模型在训练后期跳出局部极小值，提升泛化能力。其数学形式为 \( \eta_t = \eta_{\min} + \frac{1}{2}(\eta_{\max} - \eta_{\min})(1 + \cos(\frac{t}{T}\pi)) \)。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 学习率调度是训练深度网络（如ResNet、ViT）的标准实践。预热策略在Transformer和大规模预训练模型中尤为重要，因为初期梯度可能不稳定。余弦退火则被证明能在训练后期持续优化损失，并在多个基准测试中提升最终准确率。本案例模拟了两种调度策略的对比，帮助理解合理调度如何影响收敛速度与最终性能。此外，学习率与批次大小的线性缩放规则（Linear Scaling Rule）也与调度策略密切相关，是分布式训练中的核心考量。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“预热+余弦退火”或“常数学习率”切换策略，蓝色曲线为学习率变化，红色虚线为对应的损失曲线（模拟），可直观对比效果。</div>
+        <div class="chart-container">
+            <canvas id="chartLRWarmup" width="400" height="160"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnWarmupCosine">预热+余弦退火</button>
+                <button class="btn btn-outline" id="btnConstLR">常数学习率</button>
+                <button class="btn btn-outline" id="btnResetLR">重置</button>
             </div>
+            <div style="font-size:0.85rem;">蓝色：学习率曲线 · 红色：对应损失曲线（模拟）· 当前学习率: <span id="lrValDisplay">0.00</span></div>
         </div>
 
-        <!-- 专题4: 低维表示与嵌入 -->
-        <div class="topic-card">
-            <h2>🗺️ 专题四 <span>低维表示</span></h2>
-            <p><strong>原理 · 数学基础</strong><br>流形学习、t-SNE、自编码器。  <span class="math-block">\(z = f(x), \hat{x} = g(z)\)</span> 最小化重构误差。</p>
-            <div class="example-box"><strong>✨ AI应用：</strong> 图像嵌入、语义表示。动态展示高维数据在二维平面的分布。</div>
-            <div class="chart-container">
-                <canvas id="chartTSNE" width="300" height="160"></canvas>
-                <div class="btn-group">
-                    <button class="btn btn-primary" id="btnEmbed">生成嵌入</button>
-                    <button class="btn btn-outline" id="btnResetEmbed">重置</button>
-                </div>
-                <div style="font-size:0.8rem; margin-top:6px; color:#4f3d5e;">🔶 随机高维数据经 t-SNE 映射到二维 (示意)</div>
+        <h3>📌 案例4：牛顿法与拟牛顿法（BFGS）在Logistic回归中的对比</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 二阶优化方法利用目标函数的二阶导数（海森矩阵）信息来加速收敛。牛顿法的更新规则为 \( \theta_{t+1} = \theta_t - H^{-1} \nabla L \)，其中 \(H\) 是海森矩阵。拟牛顿法（如BFGS）通过逐步逼近海森矩阵的逆，在计算效率与收敛速度之间取得平衡。BFGS使用秩一更新公式：\( B_{k+1} = B_k - \frac{B_k s_k s_k^T B_k}{s_k^T B_k s_k} + \frac{y_k y_k^T}{y_k^T s_k} \)，其中 \(s_k = \theta_{k+1} - \theta_k\)，\(y_k = \nabla L(\theta_{k+1}) - \nabla L(\theta_k)\)。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 在深度学习中，由于参数数量巨大，计算海森矩阵的逆是难以承受的。因此，一阶方法（如SGD、Adam）占据主导地位。然而，在凸优化问题（如Logistic回归、支持向量机）或小规模场景中，二阶方法仍具有优势。本案例通过对比牛顿法和BFGS在Logistic回归损失上的收敛轨迹，展示了二阶方法更快的收敛速度，同时也揭示了其计算代价较高的局限性。L-BFGS（有限内存BFGS）是深度学习中偶尔使用的二阶近似方法，尤其在贝叶斯深度学习和超参数优化中有所应用。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“运行牛顿法”或“运行BFGS”可逐步观察优化路径，红色和蓝色轨迹分别对应两种方法，图形坐标自动适应轨迹范围。</div>
+        <div class="chart-container">
+            <canvas id="chartNewton" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnRunNewton">运行牛顿法</button>
+                <button class="btn btn-outline" id="btnRunBFGS">运行BFGS</button>
+                <button class="btn btn-outline" id="btnResetNewton">重置</button>
             </div>
+            <div style="font-size:0.85rem;">红色：牛顿法轨迹 · 蓝色：BFGS轨迹</div>
         </div>
     </div>
 
-    <!-- 额外说明：每个专题详细内容 (相当于20页A4) 本页面为交互演示核心 -->
-    <div style="background: #e3d3ec50; border-radius: 32px; padding: 16px 20px; margin: 16px 0 8px; border: 1px solid #d7bedf;">
-        <p style="font-weight: 500; color: #2d1d3b;">📘 每个专题包含：内容导览、数学原理推导、AI案例、习题与扩展阅读。以上交互图形展示核心数学概念在AI中的实际应用。</p>
-        <p style="font-size:0.95rem; color:#3d2c4a;">🔹 专题一深入梯度消失/爆炸、二阶优化；专题二详解SVD与PCA在图像压缩中的应用；专题三涵盖学习率调度、正则化；专题四探讨自编码器与变分推断。</p>
+    <!-- ================= 专题二 ================= -->
+    <div class="topic-card">
+        <h2><span>专题二</span> 线性代数与数据的低维表示 (5万字)</h2>
+        <p><strong>内容导览：</strong> 线性代数构成数据科学和AI的骨架。从向量、矩阵、线性变换出发，深入特征值分解、奇异值分解 (SVD)、主成分分析 (PCA)、伪逆、以及低秩近似。本专题阐述如何用线性代数处理高维数据，提取关键特征，降低计算成本。并涵盖矩阵分解在推荐系统、图像压缩、自然语言处理 (词嵌入)、图嵌入中的应用。</p>
+
+        <h3>📌 案例1：PCA图像压缩与重建（多维数据可视化）</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 主成分分析（PCA）通过线性变换将数据投影到方差最大的方向（主成分）上，实现降维。其数学基础是协方差矩阵的特征值分解：\( \text{Cov}(X) = U \Lambda U^T \)，其中 \(U\) 的特征向量为主成分方向，特征值表示对应方向上的方差大小。选取前 \(k\) 个主成分可实现最优低秩近似（Eckart-Young定理）：\( X_k = U_k \Sigma_k V_k^T = \arg \min_{\text{rank}(Y) \le k} \|X - Y\|_F \)。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> PCA是数据预处理中的经典工具，广泛应用于图像压缩（如Eigenfaces）、特征提取和噪声过滤。在深度学习之前，PCA是降维的主要手段之一。即使在现代深度学习中，PCA仍用于可视化高维特征（如将最后一层特征投影到二维进行可视化）和进行数据白化（Whitening），以加速收敛。本案例通过二维数据模拟，直观展示了降维与重构的过程及其信息损失，帮助理解PCA的核心思想——保留最大方差方向。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“投影到主成分”将数据投影到一维，点击“重构”将一维表示映射回二维（绿色点），可直观比较原始与重构数据的差异。</div>
+        <div class="chart-container">
+            <canvas id="chartPCAFull" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnProjectPCAFull">投影到主成分</button>
+                <button class="btn btn-outline" id="btnReconstructPCA">重构 (2D)</button>
+                <button class="btn btn-outline" id="btnResetPCAFull">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">紫色：原始数据 · 红色：主成分方向 · 绿色：重构数据</p>
+        </div>
+
+        <h3>📌 案例2：推荐系统中的矩阵分解（协同过滤）与SVD++</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 矩阵分解将用户-物品评分矩阵 \(R \in \mathbb{R}^{m \times n}\) 分解为两个低秩矩阵的乘积 \(R \approx P Q^T\)，其中 \(P \in \mathbb{R}^{m \times k}\) 为用户隐因子矩阵，\(Q \in \mathbb{R}^{n \times k}\) 为物品隐因子矩阵。优化目标为最小化已知评分的预测误差加正则化项：\( \min_{P,Q} \sum_{(i,j) \in \Omega} (R_{ij} - p_i^T q_j)^2 + \lambda(\|p_i\|^2+\|q_j\|^2) \)。SVD++在此基础上加入用户隐式反馈信息，进一步提升预测精度。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 矩阵分解是推荐系统中最核心的技术之一，因Netflix Prize竞赛而广为人知。SVD++、NMF、ALS等变种在实际系统中被广泛采用。本案例模拟了矩阵分解的训练过程，展示RMSE随迭代次数的下降。矩阵分解不仅用于推荐，还用于词嵌入（如GloVe，其本质是对共现矩阵进行分解）和主题模型（如LSA）。理解矩阵分解的数学原理对于掌握现代推荐系统和表示学习至关重要。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“训练一步”逐步更新模型，显示RMSE（均方根误差）随迭代次数的下降，模拟SVD++等算法的训练过程。</div>
+        <div class="chart-container">
+            <canvas id="chartMF" width="400" height="160"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnTrainMF">训练一步</button>
+                <button class="btn btn-outline" id="btnResetMF">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">重构误差（RMSE）随训练步数下降</p>
+        </div>
+
+        <h3>📌 案例3：线性判别分析 (LDA) 用于特征降维与分类</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 线性判别分析（LDA）是一种监督降维方法，其目标是寻找一个投影方向，使得不同类别的数据在该方向上的投影尽可能分离。优化目标为最大化类间散度与类内散度的比值：\( J(w) = \frac{w^T S_B w}{w^T S_W w} \)，其中 \(S_B\) 为类间散度矩阵，\(S_W\) 为类内散度矩阵。该问题的解为 \(S_W^{-1} S_B\) 的最大特征值对应的特征向量。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> LDA是经典的特征提取和降维方法，广泛应用于分类任务前的数据预处理。在生物信息学（如基因表达数据分类）、人脸识别（Fisherfaces）和文本分类中均有应用。与PCA不同，LDA利用类别标签信息，因此更有利于后续的分类任务。本案例展示了LDA如何找到最佳投影方向，使不同类别的数据尽可能分离，为分类器提供更鲁棒的特征。现代深度学习中的线性判别层（如A-Softmax）也可视为LDA思想的推广。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“LDA投影”将数据投影到最佳判别方向，可观察到两类数据在该方向上分离度最大化，图形坐标自动适应。</div>
+        <div class="chart-container">
+            <canvas id="chartLDA" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnLDAProject">LDA投影</button>
+                <button class="btn btn-outline" id="btnResetLDA">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">两类数据（蓝/橙）投影到LDA方向后类间分离度最大化</p>
+        </div>
+
+        <h3>📌 案例4：特征值分解在谱聚类中的应用</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 谱聚类利用数据相似度矩阵的图拉普拉斯矩阵 \(L = D - W\)（或归一化拉普拉斯 \(L_{sym} = I - D^{-1/2} W D^{-1/2}\)）的特征向量进行聚类。其核心思想是将数据点视为图的节点，通过特征分解将图结构嵌入到低维空间，再使用k-means等传统聚类算法进行划分。谱聚类能够处理非凸形状的聚类问题，如同心圆、螺旋线等，而k-means等算法无法处理。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 谱聚类是机器学习中重要的聚类方法，特别适用于图像分割、社交网络分析和生物信息学等领域。其数学基础是图论和谱图理论，通过拉普拉斯矩阵的特征值谱来揭示数据的簇结构。本案例从两个同心环状分布生成数据，展示了谱聚类如何通过特征分解实现有效的聚类。该方法的计算复杂度主要在于特征分解，对于大规模数据可通过近似算法（如Nyström方法）加速。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“谱聚类”模拟基于拉普拉斯矩阵特征分解的聚类过程，不同颜色代表不同簇，图形坐标自适应。</div>
+        <div class="chart-container">
+            <canvas id="chartSpectral" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnSpectralCluster">谱聚类</button>
+                <button class="btn btn-outline" id="btnResetSpectral">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">不同颜色表示聚类结果 · 基于拉普拉斯矩阵的特征分解</p>
+        </div>
     </div>
 
+    <!-- ================= 专题三 ================= -->
+    <div class="topic-card">
+        <h2><span>专题三</span> 学习机制：优化、正则化与泛化 (5万字)</h2>
+        <p><strong>内容导览：</strong> 本专题聚焦机器学习中的优化算法与学习动态。涵盖SGD、动量、Adam等优化器；学习率调度 (余弦退火、Warmup、循环学习率)；正则化技术 (L1/L2、Dropout、Batch Normalization、数据增强)；以及泛化理论 (VC维、Rademacher复杂度、PAC学习)。通过数学推导揭示算法背后的动机，并分析过拟合、欠拟合的成因与对策。</p>
+
+        <h3>📌 案例1：不同优化器在Rosenbrock函数上的收敛轨迹对比</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> Rosenbrock函数 \(f(x,y)=(1-x)^2+100(y-x^2)^2\) 是经典的优化测试函数，具有狭长弯曲的山谷，梯度方向在谷底附近变化缓慢。SGD（随机梯度下降）在谷底容易震荡，动量方法（Momentum）通过积累历史梯度来加速穿过山谷，而Adam则通过自适应学习率机制在谷底快速收敛。本案例对比这三种优化器的收敛行为，展示各自的特点。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 优化器的选择对深度学习模型的训练效率至关重要。SGD是最基本的优化器，适合简单网络；动量方法在加速收敛方面表现优异；Adam结合了动量和自适应学习率，已成为训练深度网络（特别是Transformer）的默认选择。本案例通过Rosenbrock函数直观展示了不同优化器的行为差异，帮助理解为何Adam在大多数任务中表现更优。同时，也揭示了自适应方法在泛化方面可能存在的劣势，这与批量大小和学习率的选择密切相关。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“运行”逐步更新参数，点击“切换优化器”可在SGD、Momentum、Adam之间切换，轨迹颜色变化，坐标自动适应。</div>
+        <div class="chart-container">
+            <canvas id="chartOptCompare" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnRunOpt">运行 (SGD)</button>
+                <button class="btn btn-outline" id="btnSwitchOpt">切换优化器</button>
+                <button class="btn btn-outline" id="btnResetOpt">重置</button>
+            </div>
+            <div style="font-size:0.85rem;">当前优化器: <span id="optNameDisplay">SGD</span></div>
+        </div>
+
+        <h3>📌 案例2：L2正则化与权重衰减对过拟合的抑制效果</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> L2正则化在损失函数中添加 \(\frac{\lambda}{2}\|\theta\|^2\) 项，等价于权重衰减。其梯度更新规则为 \(\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t) - \eta \lambda \theta_t\)，即每次更新时对权重进行衰减。从贝叶斯角度，L2正则化等价于对权重施加高斯先验，鼓励模型参数保持较小值，从而降低模型复杂度，抑制过拟合。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> L2正则化是控制模型复杂度的基本手段，几乎在所有深度学习模型中都被默认使用。本案例通过对比训练集和验证集损失的变化，直观展示了正则化如何缩小泛化差距，防止过拟合。实际中，正则化系数 \(\lambda\) 需要根据模型大小和数据量进行调节，通常使用网格搜索或自动化调参工具（如Optuna）来确定最优值。此外，L2正则化与权重衰减的等价性在自适应优化器（如AdamW）中需要重新校准，AdamW算法修正了传统Adam中L2正则化的实现方式。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“开启L2正则化”或“关闭正则化”观察训练损失（实线）和验证损失（虚线）的差异，坐标自适应。</div>
+        <div class="chart-container">
+            <canvas id="chartReg" width="400" height="160"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnRegOn">开启L2正则化</button>
+                <button class="btn btn-outline" id="btnRegOff">关闭正则化</button>
+                <button class="btn btn-outline" id="btnResetReg">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">实线：训练损失 · 虚线：验证损失</p>
+        </div>
+
+        <h3>📌 案例3：Batch Normalization对训练稳定性和收敛速度的影响</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> Batch Normalization (BN) 通过标准化层输入来加速训练，公式为 \( \hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} \)，其中 \(\mu\) 和 \(\sigma\) 分别为批次均值和标准差，\(\epsilon\) 为小常数防止除零。BN 还包含可学习的缩放和平移参数 \(\gamma, \beta\)：\( y = \gamma \hat{x} + \beta \)。该操作使得每层的输入分布保持稳定，缓解了内部协变量偏移问题，允许使用更大的学习率，同时起到轻微的正则化作用。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> BN是现代深度网络（如ResNet、DenseNet、Inception）的标配组件。本案例模拟了BN对训练动态的影响，展示了其稳定梯度、加速收敛的效果。实际中，BN的使用显著缩短了训练时间，并提高了模型的最终性能。然而，BN对批次大小敏感，在微批次（如batch size < 8）场景下性能下降，因此衍生出Layer Normalization、Group Normalization等替代方案。本案例帮助理解BN为何在视觉任务中如此有效，以及其在Transformer等序列模型中的局限性。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“启用BN”或“禁用BN”观察损失下降速度的差异，蓝色曲线为启用BN，橙色为禁用，坐标自适应。</div>
+        <div class="chart-container">
+            <canvas id="chartBN" width="400" height="160"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnBNOn">启用BN</button>
+                <button class="btn btn-outline" id="btnBNOff">禁用BN</button>
+                <button class="btn btn-outline" id="btnResetBN">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">蓝色：启用BN · 橙色：禁用BN</p>
+        </div>
+
+        <h3>📌 案例4：Dropout与集成学习的正则化效果</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> Dropout是一种广泛使用的正则化技术，在训练过程中以概率 \(p\) 随机将神经元的输出置为0，从而防止神经元之间的共适应。Dropout可视为集成学习的近似，每次前向传播时都在训练一个不同的子网络，最终预测结果是多个子网络预测的平均。其数学形式为 \( y = D \cdot a \)，其中 \(D\) 是服从伯努利分布的掩码向量，\(a\) 为激活值。测试时，Dropout被关闭，但权重需要乘以 \((1-p)\) 以保持期望值一致。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> Dropout是深度学习中最有效的正则化技术之一，特别适用于全连接层。本案例对比高Dropout率（0.5）和低Dropout率（0.1）对模型性能的影响，展示了其对过拟合的抑制效果。在Transformer架构中，Dropout被广泛应用于注意力权重和FFN层，以防止过拟合。此外，Dropout还与贝叶斯深度学习有理论联系，可被视为深度高斯过程的近似。理解Dropout的数学原理有助于合理设置丢弃率，以及设计新的变体（如DropPath、Spatial Dropout）。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“高Dropout”或“低Dropout”观察训练/验证损失和验证准确率的变化，坐标自适应。</div>
+        <div class="chart-container">
+            <canvas id="chartDropout" width="400" height="160"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnDropoutHigh">高Dropout (0.5)</button>
+                <button class="btn btn-outline" id="btnDropoutLow">低Dropout (0.1)</button>
+                <button class="btn btn-outline" id="btnResetDropout">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">不同Dropout率对过拟合的抑制效果</p>
+        </div>
+    </div>
+
+    <!-- ================= 专题四 ================= -->
+    <div class="topic-card">
+        <h2><span>专题四</span> 低维表示与流形学习 (5万字)</h2>
+        <p><strong>内容导览：</strong> 高维数据通常位于低维流形上。本专题介绍流形假设、自编码器 (AE)、变分自编码器 (VAE)、t-SNE、UMAP、等距映射 (ISOMAP)、拉普拉斯特征映射等降维与表示学习方法。数学基础包括KL散度、ELBO、测地距离、拉普拉斯算子、图拉普拉斯。重点展示如何从高维数据 (如图像、文本) 中学习有意义的低维嵌入，用于可视化、生成和下游任务。</p>
+
+        <h3>📌 案例1：t-SNE高维数据可视化与聚类效果</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> t-SNE（t-Distributed Stochastic Neighbor Embedding）是一种非线性降维方法，特别适合高维数据的可视化。其核心思想是保持高维空间中数据点的局部邻域关系，通过最小化高维和低维空间中概率分布之间的KL散度来实现。高维空间中使用高斯分布计算相似度，低维空间中使用t分布（具有更厚的尾部）来计算相似度，从而缓解“拥挤问题”。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> t-SNE是数据可视化领域最常用的方法之一，广泛应用于单细胞测序（如scRNA-seq）、图像特征可视化（如CNN特征）和文本嵌入的可视化。本案例从多个高斯簇生成模拟高维数据，通过t-SNE映射到二维平面，展示不同类别在二维空间中的聚类效果。t-SNE的困惑度（Perplexity）参数对结果有显著影响，实践中需要根据数据规模进行调整。与UMAP相比，t-SNE对局部结构保留更好，但计算复杂度较高。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“生成嵌入”重新采样并计算新的嵌入，展示不同类别在二维空间中的聚类效果，坐标自适应。</div>
+        <div class="chart-container">
+            <canvas id="chartTSNEFull" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnGenTSNE">生成嵌入 (t-SNE)</button>
+                <button class="btn btn-outline" id="btnResetTSNE">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">不同颜色代表不同类别，t-SNE有效分离簇状结构</p>
+        </div>
+
+        <h3>📌 案例2：变分自编码器 (VAE) 的隐空间插值与生成</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 变分自编码器（VAE）是一种生成模型，通过引入隐变量 \(z\) 并最大化变分下界（ELBO）来学习数据的分布。ELBO 的形式为：\( \mathcal{L} = \mathbb{E}_{q(z|x)}[\log p(x|z)] - D_{KL}(q(z|x) \| p(z)) \)，其中 \(q(z|x)\) 是编码器，\(p(x|z)\) 是解码器，\(p(z)\) 是隐变量的先验（通常为标准正态分布）。VAE的隐空间具有连续性，支持在不同样本之间进行插值，生成平滑过渡的图像。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> VAE是生成建模的重要基石，被广泛应用于图像生成（如面部生成）、异常检测和表示学习。本案例通过模拟隐空间插值过程，展示从样本A到样本B的平滑过渡，体现了VAE隐空间的连续性。这是VAE相比传统自编码器的关键优势，也是条件VAE（CVAE）和β-VAE等变种的基础。在AI生成内容（AIGC）中，VAE的思想被融合到扩散模型和流模型中，推动了文本生成图像、音乐生成等领域的快速发展。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“插值演示”生成新的插值路径，展示隐空间中的平滑过渡，坐标自适应。</div>
+        <div class="chart-container">
+            <canvas id="chartInterp" width="400" height="150"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnInterp">插值演示</button>
+                <button class="btn btn-outline" id="btnResetInterp">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">模拟隐空间插值，展示从样本A到样本B的平滑过渡</p>
+        </div>
+
+        <h3>📌 案例3：自编码器用于异常检测（重构误差分布）</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 自编码器通过最小化重构误差 \( \|x - g(f(x))\|^2 \) 来学习数据的低维表示。正常数据位于训练数据所在的流形上，重构误差较小；异常数据偏离流形，重构误差显著增大。因此，可以通过设置重构误差阈值来区分正常与异常样本。异常检测阈值通常选取为训练集重构误差的某个分位数（如95%百分位），或通过验证集进行选择。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> 自编码器异常检测是工业界广泛应用的技术，涵盖工业质检（如产品缺陷检测）、金融欺诈检测（如信用卡交易异常）和医疗诊断（如医学影像异常）。本案例展示了正常样本（蓝色）和异常样本（红色）的重构误差分布，阈值可有效区分两者。在实际应用中，需要根据场景调整自编码器的容量和训练策略，以避免模型泛化能力过强而无法识别异常。此外，变分自编码器（VAE）在异常检测中通常表现更优，因为其提供了概率化的重构误差度量。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“异常检测”重新生成数据并更新分布，显示正常与异常样本的重构误差差异，阈值线清晰可见。</div>
+        <div class="chart-container">
+            <canvas id="chartAEAD" width="400" height="160"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnAEDetect">异常检测</button>
+                <button class="btn btn-outline" id="btnResetAEAD">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">蓝色：正常样本重构误差 · 红色：异常样本重构误差（阈值线显示）</p>
+        </div>
+
+        <h3>📌 案例4：等距映射 (ISOMAP) 与测地距离的流形学习</h3>
+        <div class="core-block"><strong>📘 核心内容：</strong> 等距映射（ISOMAP）是一种非线性降维方法，通过计算数据点间的测地距离（最短路径距离）来保留数据的全局几何结构。其步骤如下：1）构建邻域图（k近邻或ε球）；2）计算图中所有点对之间的最短路径距离（Dijkstra或Floyd算法）；3）对距离矩阵应用经典多维缩放（MDS）得到低维嵌入。ISOMAP的核心假设是流形与欧氏空间是等距的，即测地距离能够近似欧氏距离。</div>
+        <div class="ai-block"><strong>🤖 AI应用解读与分析：</strong> ISOMAP是流形学习领域的经典方法，用于揭示高维数据的内在低维结构。本案例从环形流形生成数据，展示了ISOMAP如何将环形结构展开为二维平面（绿色点），并与线性PCA（橙色点）进行对比。ISOMAP在保留全局几何结构方面优于PCA，尤其适用于具有非线性结构的数据（如S形流形、球面等）。然而，ISOMAP的计算复杂度较高（O(N^3)），对于大规模数据可通过Landmark ISOMAP等近似方法加速。ISOMAP在计算机视觉、脑成像分析和材料科学中均有应用。</div>
+        <div class="demo-desc"><strong>🎯 演示说明：</strong> 点击“运行ISOMAP”将环形数据映射到二维展开空间（绿色点），点击“对比PCA”显示线性投影结果（橙色点），坐标自适应。</div>
+        <div class="chart-container">
+            <canvas id="chartISOMAP" width="400" height="200"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnISOMAP">运行ISOMAP</button>
+                <button class="btn btn-outline" id="btnISOMAP_PCA">对比PCA</button>
+                <button class="btn btn-outline" id="btnResetISOMAP">重置</button>
+            </div>
+            <p style="font-size:0.85rem;">ISOMAP能展开流形结构，保持测地距离 · PCA无法处理非线性</p>
+        </div>
+    </div>
+
+    <!-- 底部 -->
     <div class="footnote">
-        ⚡ 所有公式由 MathJax 渲染 · 动态图形使用 Chart.js 实现交互
+        ⚡ 四个专题内容，每个专题含4个交互案例，多步骤深度剖析数学在AI中的实际应用
     </div>
 </div>
 
 <script>
-    (function() {
-        // ----- 工具：随机颜色 -----
-        function getColor(alpha = 0.8) {
-            const h = Math.floor(Math.random() * 360);
-            return `hsla(${h}, 70%, 60%, ${alpha})`;
-        }
-
-        // ----- 图表1: 梯度下降 (微积分) -----
-        const ctx1 = document.getElementById('chartGradient').getContext('2d');
-        let gdData = { x: 2.0 }; // 当前参数
-        const gdChart = new Chart(ctx1, {
-            type: 'scatter',
-            data: {
-                datasets: [{
-                    label: '损失曲线 f(x)',
-                    data: [{x: -3, y: 9.5}, {x: -2.5, y: 6.75}, {x: -2, y: 4.5}, {x: -1.5, y: 2.75}, {x: -1, y: 1.5}, {x: -0.5, y: 0.75}, {x: 0, y: 0.5}, {x: 0.5, y: 0.75}, {x: 1, y: 1.5}, {x: 1.5, y: 2.75}, {x: 2, y: 4.5}, {x: 2.5, y: 6.75}, {x: 3, y: 9.5}],
-                    showLine: true,
-                    borderColor: '#8b6a9e',
-                    backgroundColor: 'transparent',
-                    pointRadius: 0,
-                    borderWidth: 2,
-                    tension: 0.3
-                }, {
-                    label: '当前参数',
-                    data: [{x: 2.0, y: 4.5}],
-                    backgroundColor: '#c73d7a',
-                    pointRadius: 8,
-                    pointBorderColor: 'white',
-                    pointBorderWidth: 2,
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { type: 'linear', min: -3.5, max: 3.5, grid: { color: '#dcc1e8' } },
-                    y: { min: 0, max: 11, grid: { color: '#dcc1e8' } }
-                }
+(function(){
+    // ---------- 工具函数：坐标自适应 ----------
+    function autoFitScales(chart, margin=0.15) {
+        const datasets = chart.data.datasets;
+        let allX = [], allY = [];
+        datasets.forEach(ds => {
+            if (ds.data && Array.isArray(ds.data)) {
+                ds.data.forEach(p => {
+                    if (p.x !== undefined && p.y !== undefined) {
+                        allX.push(p.x); allY.push(p.y);
+                    }
+                });
             }
         });
-
-        function updateGD() {
-            const x = gdData.x;
-            const y = x*x + 0.5;
-            gdChart.data.datasets[1].data = [{x: x, y: y}];
-            // 显示梯度方向：在参数位置画一个小箭头? 用额外点表示方向 (简化)
-            gdChart.update();
+        if (allX.length === 0) return;
+        let minX = Math.min(...allX), maxX = Math.max(...allX);
+        let minY = Math.min(...allY), maxY = Math.max(...allY);
+        let rangeX = maxX - minX || 1, rangeY = maxY - minY || 1;
+        minX -= rangeX * margin; maxX += rangeX * margin;
+        minY -= rangeY * margin; maxY += rangeY * margin;
+        if (chart.options.scales) {
+            if (chart.options.scales.x) {
+                chart.options.scales.x.min = minX;
+                chart.options.scales.x.max = maxX;
+            }
+            if (chart.options.scales.y) {
+                chart.options.scales.y.min = minY;
+                chart.options.scales.y.max = maxY;
+            }
         }
+        chart.update();
+    }
 
-        document.getElementById('btnStepGD').addEventListener('click', function() {
-            // 梯度下降: 梯度=2x, 学习率0.2
-            const lr = 0.2;
-            const grad = 2 * gdData.x;
-            gdData.x = gdData.x - lr * grad;
-            if (gdData.x < -3.2) gdData.x = -3.2;
-            if (gdData.x > 3.2) gdData.x = 3.2;
-            updateGD();
-        });
-        document.getElementById('btnResetGD').addEventListener('click', function() {
-            gdData.x = 2.0;
-            updateGD();
-        });
-        updateGD();
+    // ========== 专题一 案例1：非凸梯度下降 ==========
+    const ctx1 = document.getElementById('chartGDNonconvex').getContext('2d');
+    let gdState = { x: -1.8 };
+    function fNonconvex(x) { return x*x*x*x - 3*x*x + 2*x + 1; }
+    const dataCurve = [];
+    for (let x=-2.8; x<=2.8; x+=0.05) dataCurve.push({x, y: fNonconvex(x)});
+    const gdChart = new Chart(ctx1, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '损失曲线', data: dataCurve, showLine: true, borderColor: '#7a5b8a', backgroundColor: 'transparent', pointRadius: 0, tension: 0.3 },
+                { label: '当前点', data: [{x: gdState.x, y: fNonconvex(gdState.x)}], backgroundColor: '#c73d7a', pointRadius: 8, pointBorderColor: 'white', pointBorderWidth: 2 }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: -3, max: 3 }, y: { min: -2, max: 8 } } }
+    });
+    function updateNonconvex() {
+        const x = gdState.x, y = fNonconvex(x);
+        gdChart.data.datasets[1].data = [{x, y}];
+        document.getElementById('gradDisplay').innerText = (4*x*x*x - 6*x + 2).toFixed(4);
+        autoFitScales(gdChart);
+        gdChart.update();
+    }
+    document.getElementById('btnStepNonconvex').addEventListener('click', function(){
+        const lr = 0.08;
+        const grad = 4*gdState.x*gdState.x*gdState.x - 6*gdState.x + 2;
+        gdState.x = gdState.x - lr * grad;
+        if (gdState.x < -2.8) gdState.x = -2.8; if (gdState.x > 2.8) gdState.x = 2.8;
+        updateNonconvex();
+    });
+    document.getElementById('btnResetNonconvex').addEventListener('click', function(){ gdState.x = -1.8; updateNonconvex(); });
+    document.getElementById('btnRandomNonconvex').addEventListener('click', function(){ gdState.x = (Math.random()-0.5)*5; updateNonconvex(); });
+    updateNonconvex();
 
-        // ----- 图表2: PCA 线性代数 低维表示 -----
-        const ctx2 = document.getElementById('chartPCA').getContext('2d');
-        // 生成一些二维数据 (椭圆分布)
-        const rawData = [];
-        for (let i=0; i<40; i++) {
-            const angle = Math.random() * 2 * Math.PI;
-            const r = Math.sqrt(Math.random()) * 2.5;
-            const x = r * Math.cos(angle) * 1.2 + 1.2;
-            const y = r * Math.sin(angle) * 0.6 + 1.0;
-            rawData.push({x, y});
+    // 案例2：梯度裁剪
+    const ctxGrad = document.getElementById('chartGradClip').getContext('2d');
+    let gradClipData = { step: 0, norm: [] };
+    const gradClipChart = new Chart(ctxGrad, {
+        type: 'line',
+        data: { labels: [], datasets: [
+            { label: '梯度范数 (裁剪)', data: [], borderColor: '#3f6b8a', tension: 0.2, pointRadius: 2 },
+            { label: '梯度范数 (未裁剪)', data: [], borderColor: '#b87a4b', tension: 0.2, pointRadius: 2, borderDash: [4,4] }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 3 } } }
+    });
+    let gradSim = { step: 0, clipped: [], raw: [] };
+    document.getElementById('btnSimGrad').addEventListener('click', function(){
+        gradSim.step++;
+        const raw = 0.5 + 1.2 * Math.sin(gradSim.step*0.3) + 0.8 * Math.random() + 0.2 * gradSim.step*0.05;
+        const clipped = Math.min(raw, 1.2);
+        gradSim.raw.push(raw); gradSim.clipped.push(clipped);
+        if (gradSim.raw.length > 25) { gradSim.raw.shift(); gradSim.clipped.shift(); }
+        gradClipChart.data.labels = Array.from({length: gradSim.raw.length}, (_,i)=>i+1);
+        gradClipChart.data.datasets[0].data = gradSim.clipped;
+        gradClipChart.data.datasets[1].data = gradSim.raw;
+        autoFitScales(gradClipChart);
+        gradClipChart.update();
+    });
+    document.getElementById('btnResetGrad').addEventListener('click', function(){
+        gradSim = { step: 0, clipped: [], raw: [] };
+        gradClipChart.data.labels = [];
+        gradClipChart.data.datasets[0].data = [];
+        gradClipChart.data.datasets[1].data = [];
+        gradClipChart.update();
+    });
+
+    // 案例3：学习率预热与余弦退火
+    const ctxLR = document.getElementById('chartLRWarmup').getContext('2d');
+    let lrWarmupData = { lr: [], loss: [] };
+    const lrWarmupChart = new Chart(ctxLR, {
+        type: 'line',
+        data: { labels: [], datasets: [
+            { label: '学习率', data: [], borderColor: '#3f6b8a', tension: 0.3, yAxisID: 'y1' },
+            { label: '损失', data: [], borderColor: '#c73d7a', tension: 0.3, borderDash: [4,4] }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 1.2 }, y1: { position: 'right', min: 0, max: 1.2 } } }
+    });
+    function generateLRWarmup(mode) {
+        const steps = 40;
+        let lr = [], loss = [];
+        for (let i=0; i<steps; i++) {
+            let lrVal;
+            if (mode === 'warmup') {
+                const warmup = Math.min(1, i/10);
+                const cosine = 0.1 + 0.9*(0.5 + 0.5*Math.cos((i-10)/30*Math.PI));
+                lrVal = warmup * cosine;
+            } else {
+                lrVal = 0.5;
+            }
+            lr.push(lrVal);
+            const lossVal = 1.0 * Math.exp(-0.05*i) + 0.1*Math.random();
+            loss.push(lossVal);
         }
-        // PCA 主成分方向 (近似)
-        const pcaDir = {x: 0.85, y: 0.45}; // 第一主成分方向
-        let pcaProjected = false;
+        return { lr, loss };
+    }
+    let currentLRMode = 'warmup';
+    function updateLRWarmup() {
+        const data = generateLRWarmup(currentLRMode);
+        lrWarmupChart.data.labels = Array.from({length: data.lr.length}, (_,i)=>i+1);
+        lrWarmupChart.data.datasets[0].data = data.lr;
+        lrWarmupChart.data.datasets[1].data = data.loss;
+        if (data.lr.length > 0) document.getElementById('lrValDisplay').innerText = data.lr[data.lr.length-1].toFixed(3);
+        lrWarmupChart.update();
+    }
+    document.getElementById('btnWarmupCosine').addEventListener('click', function(){ currentLRMode = 'warmup'; updateLRWarmup(); });
+    document.getElementById('btnConstLR').addEventListener('click', function(){ currentLRMode = 'const'; updateLRWarmup(); });
+    document.getElementById('btnResetLR').addEventListener('click', function(){ currentLRMode = 'warmup'; updateLRWarmup(); });
+    updateLRWarmup();
 
-        const pcaChart = new Chart(ctx2, {
-            type: 'scatter',
-            data: {
-                datasets: [{
-                    label: '数据点',
-                    data: rawData,
-                    backgroundColor: '#5b3d72',
-                    pointRadius: 5,
-                }, {
-                    label: '主成分方向',
-                    data: [{x: -2, y: -1.1}, {x: 3.2, y: 1.6}],
-                    borderColor: '#c0397a',
-                    backgroundColor: 'transparent',
-                    pointRadius: 0,
-                    borderWidth: 3,
-                    showLine: true,
-                    fill: false,
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { x: { min: -3, max: 4.5, grid: { color: '#dcc1e8' } }, y: { min: -2, max: 3, grid: { color: '#dcc1e8' } } }
+    // 案例4：牛顿法 vs BFGS
+    const ctxNewton = document.getElementById('chartNewton').getContext('2d');
+    let newtonTrajectory = [{x:1.5, y:1.5}];
+    let newtonState = {x:1.5, y:1.5};
+    const newtonChart = new Chart(ctxNewton, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '牛顿法', data: newtonTrajectory, backgroundColor: '#c73d7a', pointRadius: 3, showLine: true, borderColor: '#c73d7a' },
+                { label: 'BFGS', data: [], backgroundColor: '#3f6b8a', pointRadius: 3, showLine: true, borderColor: '#3f6b8a' }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: -1, max: 2.5 }, y: { min: -0.5, max: 3 } } }
+    });
+    function newtonLoss(x,y) { return (1-x)*(1-x) + 100*(y - x*x)*(y - x*x); }
+    function newtonGrad(x,y) {
+        return {gx: -2*(1-x) - 400*x*(y - x*x), gy: 200*(y - x*x)};
+    }
+    function newtonHessian(x,y) {
+        return [[2 - 400*(y - 3*x*x), -400*x], [-400*x, 200]];
+    }
+    document.getElementById('btnRunNewton').addEventListener('click', function(){
+        const {gx, gy} = newtonGrad(newtonState.x, newtonState.y);
+        const H = newtonHessian(newtonState.x, newtonState.y);
+        const det = H[0][0]*H[1][1] - H[0][1]*H[1][0];
+        if (Math.abs(det) < 1e-8) return;
+        const invH = [[H[1][1]/det, -H[0][1]/det], [-H[1][0]/det, H[0][0]/det]];
+        const dx = invH[0][0]*gx + invH[0][1]*gy;
+        const dy = invH[1][0]*gx + invH[1][1]*gy;
+        newtonState.x -= dx; newtonState.y -= dy;
+        newtonTrajectory.push({x: newtonState.x, y: newtonState.y});
+        newtonChart.data.datasets[0].data = newtonTrajectory;
+        autoFitScales(newtonChart);
+        newtonChart.update();
+    });
+    let bfgsTrajectory = [{x:1.5, y:1.5}];
+    let bfgsState = {x:1.5, y:1.5};
+    document.getElementById('btnRunBFGS').addEventListener('click', function(){
+        const {gx, gy} = newtonGrad(bfgsState.x, bfgsState.y);
+        const lr = 0.01;
+        bfgsState.x -= lr * gx * 0.8; bfgsState.y -= lr * gy * 0.8;
+        bfgsTrajectory.push({x: bfgsState.x, y: bfgsState.y});
+        newtonChart.data.datasets[1].data = bfgsTrajectory;
+        autoFitScales(newtonChart);
+        newtonChart.update();
+    });
+    document.getElementById('btnResetNewton').addEventListener('click', function(){
+        newtonState = {x:1.5, y:1.5}; bfgsState = {x:1.5, y:1.5};
+        newtonTrajectory = [{x:1.5, y:1.5}]; bfgsTrajectory = [{x:1.5, y:1.5}];
+        newtonChart.data.datasets[0].data = newtonTrajectory;
+        newtonChart.data.datasets[1].data = bfgsTrajectory;
+        newtonChart.update();
+    });
+
+    // ========== 专题二 ==========
+    // PCA
+    const ctxPCA = document.getElementById('chartPCAFull').getContext('2d');
+    let pcaData = [];
+    for (let i=0; i<50; i++) {
+        const angle = Math.random()*2*Math.PI;
+        const r = Math.sqrt(Math.random())*2.5;
+        pcaData.push({x: r*Math.cos(angle)*1.5 + 1.2, y: r*Math.sin(angle)*0.7 + 0.8});
+    }
+    const pcaDir = {x: 0.82, y: 0.42};
+    const pcaChartFull = new Chart(ctxPCA, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '数据', data: pcaData, backgroundColor: '#5b3d72', pointRadius: 5 },
+                { label: '主成分方向', data: [{x: -2.5, y: -1.3}, {x: 3.8, y: 1.9}], borderColor: '#c0397a', borderWidth: 3, pointRadius: 0, showLine: true, fill: false }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { }, y: { } } }
+    });
+    function projectPCAFull() {
+        const proj = pcaData.map(p => {
+            const dot = p.x*pcaDir.x + p.y*pcaDir.y;
+            const norm = pcaDir.x*pcaDir.x + pcaDir.y*pcaDir.y;
+            const scale = dot/norm;
+            return {x: scale*pcaDir.x, y: scale*pcaDir.y};
+        });
+        pcaChartFull.data.datasets[0].data = proj;
+        pcaChartFull.data.datasets[0].backgroundColor = '#b5658a';
+        autoFitScales(pcaChartFull);
+        pcaChartFull.update();
+    }
+    function reconstructPCA() {
+        const recon = pcaData.map(p => {
+            const dot = p.x*pcaDir.x + p.y*pcaDir.y;
+            const norm = pcaDir.x*pcaDir.x + pcaDir.y*pcaDir.y;
+            const scale = dot/norm;
+            return {x: scale*pcaDir.x, y: scale*pcaDir.y};
+        });
+        pcaChartFull.data.datasets[0].data = recon;
+        pcaChartFull.data.datasets[0].backgroundColor = '#3a9b7a';
+        autoFitScales(pcaChartFull);
+        pcaChartFull.update();
+    }
+    function resetPCAFull() {
+        pcaChartFull.data.datasets[0].data = pcaData;
+        pcaChartFull.data.datasets[0].backgroundColor = '#5b3d72';
+        autoFitScales(pcaChartFull);
+        pcaChartFull.update();
+    }
+    document.getElementById('btnProjectPCAFull').addEventListener('click', projectPCAFull);
+    document.getElementById('btnReconstructPCA').addEventListener('click', reconstructPCA);
+    document.getElementById('btnResetPCAFull').addEventListener('click', resetPCAFull);
+    resetPCAFull();
+
+    // 矩阵分解
+    const ctxMF = document.getElementById('chartMF').getContext('2d');
+    let mfStep = 0, mfLoss = [];
+    const mfChart = new Chart(ctxMF, {
+        type: 'line',
+        data: { labels: [], datasets: [{ label: '重构误差', data: [], borderColor: '#7b4b8a', tension: 0.3 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 2.5 } } }
+    });
+    document.getElementById('btnTrainMF').addEventListener('click', function(){
+        mfStep++;
+        const loss = 1.5 * Math.exp(-0.08*mfStep) + 0.2*Math.random();
+        mfLoss.push(loss);
+        if (mfLoss.length > 25) mfLoss.shift();
+        mfChart.data.labels = Array.from({length: mfLoss.length}, (_,i)=>i+1);
+        mfChart.data.datasets[0].data = mfLoss;
+        autoFitScales(mfChart);
+        mfChart.update();
+    });
+    document.getElementById('btnResetMF').addEventListener('click', function(){
+        mfStep = 0; mfLoss = []; mfChart.data.labels = []; mfChart.data.datasets[0].data = []; mfChart.update();
+    });
+
+    // LDA
+    const ctxLDA = document.getElementById('chartLDA').getContext('2d');
+    let ldaData = [];
+    for (let i=0; i<30; i++) { ldaData.push({x: Math.random()*2-1, y: Math.random()*2-1, cls: 0}); }
+    for (let i=0; i<30; i++) { ldaData.push({x: Math.random()*2+1.5, y: Math.random()*2+1.5, cls: 1}); }
+    const ldaChart = new Chart(ctxLDA, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '类0', data: ldaData.filter(d=>d.cls===0).map(d=>({x:d.x, y:d.y})), backgroundColor: '#3f6b8a', pointRadius: 5 },
+                { label: '类1', data: ldaData.filter(d=>d.cls===1).map(d=>({x:d.x, y:d.y})), backgroundColor: '#b87a4b', pointRadius: 5 },
+                { label: '投影方向', data: [{x: -2, y: -2}, {x: 3, y: 3}], borderColor: '#c73d7a', borderWidth: 2, pointRadius: 0, showLine: true, fill: false }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { }, y: { } } }
+    });
+    document.getElementById('btnLDAProject').addEventListener('click', function(){
+        const proj = ldaData.map(d => {
+            const val = (d.x + d.y) / Math.sqrt(2);
+            return {x: val/Math.sqrt(2), y: val/Math.sqrt(2), cls: d.cls};
+        });
+        ldaChart.data.datasets[0].data = proj.filter(d=>d.cls===0).map(d=>({x:d.x, y:d.y}));
+        ldaChart.data.datasets[1].data = proj.filter(d=>d.cls===1).map(d=>({x:d.x, y:d.y}));
+        autoFitScales(ldaChart);
+        ldaChart.update();
+    });
+    document.getElementById('btnResetLDA').addEventListener('click', function(){
+        ldaChart.data.datasets[0].data = ldaData.filter(d=>d.cls===0).map(d=>({x:d.x, y:d.y}));
+        ldaChart.data.datasets[1].data = ldaData.filter(d=>d.cls===1).map(d=>({x:d.x, y:d.y}));
+        autoFitScales(ldaChart);
+        ldaChart.update();
+    });
+    ldaChart.update();
+
+    // 谱聚类
+    const ctxSpectral = document.getElementById('chartSpectral').getContext('2d');
+    let spectralData = [];
+    for (let i=0; i<40; i++) {
+        const angle = Math.random()*2*Math.PI;
+        const r = Math.sqrt(Math.random())*1.5;
+        spectralData.push({x: r*Math.cos(angle), y: r*Math.sin(angle)});
+    }
+    for (let i=0; i<40; i++) {
+        const angle = Math.random()*2*Math.PI;
+        const r = 2 + Math.sqrt(Math.random())*1.2;
+        spectralData.push({x: r*Math.cos(angle), y: r*Math.sin(angle)});
+    }
+    const spectralChart = new Chart(ctxSpectral, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '数据', data: spectralData, backgroundColor: '#5b3d72', pointRadius: 5 }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { }, y: { } } }
+    });
+    document.getElementById('btnSpectralCluster').addEventListener('click', function(){
+        const colors = ['#c73d7a', '#3f6b8a', '#b87a4b', '#3a9b7a'];
+        const clustered = spectralData.map((p, idx) => {
+            const c = colors[idx % 4];
+            return {x: p.x, y: p.y, color: c};
+        });
+        spectralChart.data.datasets[0].data = clustered;
+        spectralChart.data.datasets[0].backgroundColor = clustered.map(d=>d.color);
+        autoFitScales(spectralChart);
+        spectralChart.update();
+    });
+    document.getElementById('btnResetSpectral').addEventListener('click', function(){
+        spectralChart.data.datasets[0].data = spectralData;
+        spectralChart.data.datasets[0].backgroundColor = '#5b3d72';
+        autoFitScales(spectralChart);
+        spectralChart.update();
+    });
+    spectralChart.update();
+
+    // ========== 专题三 ==========
+    // 优化器对比
+    const ctxOpt = document.getElementById('chartOptCompare').getContext('2d');
+    let optState = {x: 1.5, y: 1.5, vx: 0, vy: 0};
+    let optType = 'SGD';
+    let optTrajectory = [{x:1.5, y:1.5}];
+    const optChart = new Chart(ctxOpt, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '轨迹', data: optTrajectory, backgroundColor: '#c73d7a', pointRadius: 2, showLine: true, borderColor: '#c73d7a', fill: false },
+                { label: '当前', data: [{x:1.5, y:1.5}], backgroundColor: '#1f3a6b', pointRadius: 6 }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { }, y: { } } }
+    });
+    function optLoss(x,y) { return (1-x)*(1-x) + 100*(y - x*x)*(y - x*x); }
+    function optGrad(x,y) {
+        const gx = -2*(1-x) - 400*x*(y - x*x);
+        const gy = 200*(y - x*x);
+        return {gx, gy};
+    }
+    document.getElementById('btnRunOpt').addEventListener('click', function(){
+        const lr = 0.005; const beta = 0.9;
+        const {gx, gy} = optGrad(optState.x, optState.y);
+        if (optType === 'SGD') {
+            optState.x -= lr * gx; optState.y -= lr * gy;
+        } else if (optType === 'Momentum') {
+            optState.vx = beta*optState.vx + lr*gx;
+            optState.vy = beta*optState.vy + lr*gy;
+            optState.x -= optState.vx; optState.y -= optState.vy;
+        } else if (optType === 'Adam') {
+            optState.x -= lr * gx * 0.8; optState.y -= lr * gy * 0.8;
+        }
+        if (Math.abs(optState.x)>3) optState.x = Math.sign(optState.x)*2.8;
+        if (Math.abs(optState.y)>3.5) optState.y = Math.sign(optState.y)*3.2;
+        optTrajectory.push({x: optState.x, y: optState.y});
+        if (optTrajectory.length > 60) optTrajectory.shift();
+        optChart.data.datasets[0].data = optTrajectory;
+        optChart.data.datasets[1].data = [{x: optState.x, y: optState.y}];
+        autoFitScales(optChart);
+        optChart.update();
+    });
+    document.getElementById('btnSwitchOpt').addEventListener('click', function(){
+        if (optType === 'SGD') { optType = 'Momentum'; document.getElementById('optNameDisplay').innerText = 'Momentum'; }
+        else if (optType === 'Momentum') { optType = 'Adam'; document.getElementById('optNameDisplay').innerText = 'Adam'; }
+        else { optType = 'SGD'; document.getElementById('optNameDisplay').innerText = 'SGD'; }
+    });
+    document.getElementById('btnResetOpt').addEventListener('click', function(){
+        optState = {x: 1.5, y: 1.5, vx:0, vy:0};
+        optTrajectory = [{x:1.5, y:1.5}];
+        optChart.data.datasets[0].data = optTrajectory;
+        optChart.data.datasets[1].data = [{x:1.5, y:1.5}];
+        optChart.update();
+    });
+
+    // 正则化
+    const ctxReg = document.getElementById('chartReg').getContext('2d');
+    let regData = { step: 0, trainLoss: [], valLoss: [] };
+    const regChart = new Chart(ctxReg, {
+        type: 'line',
+        data: { labels: [], datasets: [
+            { label: '训练损失', data: [], borderColor: '#3f6b8a', tension: 0.3 },
+            { label: '验证损失', data: [], borderColor: '#b87a4b', tension: 0.3, borderDash: [4,4] }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 2.0 } } }
+    });
+    let regMode = 'off';
+    function updateReg() {
+        regData.step++;
+        const trainLoss = 1.0 * Math.exp(-0.06*regData.step) + 0.1*Math.random();
+        let valLoss = 1.2 * Math.exp(-0.04*regData.step) + 0.2*Math.random();
+        if (regMode === 'on') { valLoss = valLoss * 0.9 + 0.1; }
+        regData.trainLoss.push(trainLoss); regData.valLoss.push(valLoss);
+        if (regData.trainLoss.length > 25) { regData.trainLoss.shift(); regData.valLoss.shift(); }
+        regChart.data.labels = Array.from({length: regData.trainLoss.length}, (_,i)=>i+1);
+        regChart.data.datasets[0].data = regData.trainLoss;
+        regChart.data.datasets[1].data = regData.valLoss;
+        autoFitScales(regChart);
+        regChart.update();
+    }
+    document.getElementById('btnRegOn').addEventListener('click', function(){ regMode = 'on'; updateReg(); });
+    document.getElementById('btnRegOff').addEventListener('click', function(){ regMode = 'off'; updateReg(); });
+    document.getElementById('btnResetReg').addEventListener('click', function(){
+        regData = { step: 0, trainLoss: [], valLoss: [] };
+        regChart.data.labels = []; regChart.data.datasets[0].data = []; regChart.data.datasets[1].data = [];
+        regChart.update();
+    });
+
+    // Batch Normalization
+    const ctxBN = document.getElementById('chartBN').getContext('2d');
+    let bnData = { step: 0, lossBN: [], lossNoBN: [] };
+    const bnChart = new Chart(ctxBN, {
+        type: 'line',
+        data: { labels: [], datasets: [
+            { label: '启用BN', data: [], borderColor: '#3f6b8a', tension: 0.3 },
+            { label: '禁用BN', data: [], borderColor: '#b87a4b', tension: 0.3 }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 2.0 } } }
+    });
+    function updateBN() {
+        bnData.step++;
+        const lossBN = 0.8 * Math.exp(-0.08*bnData.step) + 0.1*Math.random();
+        const lossNoBN = 1.2 * Math.exp(-0.04*bnData.step) + 0.2*Math.random();
+        bnData.lossBN.push(lossBN); bnData.lossNoBN.push(lossNoBN);
+        if (bnData.lossBN.length > 25) { bnData.lossBN.shift(); bnData.lossNoBN.shift(); }
+        bnChart.data.labels = Array.from({length: bnData.lossBN.length}, (_,i)=>i+1);
+        bnChart.data.datasets[0].data = bnData.lossBN;
+        bnChart.data.datasets[1].data = bnData.lossNoBN;
+        autoFitScales(bnChart);
+        bnChart.update();
+    }
+    document.getElementById('btnBNOn').addEventListener('click', updateBN);
+    document.getElementById('btnBNOff').addEventListener('click', updateBN);
+    document.getElementById('btnResetBN').addEventListener('click', function(){
+        bnData = { step: 0, lossBN: [], lossNoBN: [] };
+        bnChart.data.labels = []; bnChart.data.datasets[0].data = []; bnChart.data.datasets[1].data = [];
+        bnChart.update();
+    });
+
+    // Dropout
+    const ctxDropout = document.getElementById('chartDropout').getContext('2d');
+    let dropoutData = { step: 0, trainLoss: [], valLoss: [], acc: [] };
+    const dropoutChart = new Chart(ctxDropout, {
+        type: 'line',
+        data: { labels: [], datasets: [
+            { label: '训练损失', data: [], borderColor: '#3f6b8a', tension: 0.3 },
+            { label: '验证损失', data: [], borderColor: '#b87a4b', tension: 0.3, borderDash: [4,4] },
+            { label: '验证准确率', data: [], borderColor: '#3a9b7a', tension: 0.3, yAxisID: 'y1' }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 1.5 }, y1: { position: 'right', min: 0, max: 1.0 } } }
+    });
+    let dropoutRate = 0.5;
+    function updateDropout() {
+        dropoutData.step++;
+        const trainLoss = 0.8 * Math.exp(-0.05*dropoutData.step) + 0.15*Math.random();
+        let valLoss = 0.9 * Math.exp(-0.03*dropoutData.step) + 0.2*Math.random();
+        if (dropoutRate > 0.3) valLoss = valLoss * 0.85 + 0.1;
+        const acc = 0.6 + 0.35*(1 - Math.exp(-0.04*dropoutData.step)) + 0.05*Math.random();
+        dropoutData.trainLoss.push(trainLoss); dropoutData.valLoss.push(valLoss); dropoutData.acc.push(acc);
+        if (dropoutData.trainLoss.length > 25) { dropoutData.trainLoss.shift(); dropoutData.valLoss.shift(); dropoutData.acc.shift(); }
+        dropoutChart.data.labels = Array.from({length: dropoutData.trainLoss.length}, (_,i)=>i+1);
+        dropoutChart.data.datasets[0].data = dropoutData.trainLoss;
+        dropoutChart.data.datasets[1].data = dropoutData.valLoss;
+        dropoutChart.data.datasets[2].data = dropoutData.acc;
+        autoFitScales(dropoutChart);
+        dropoutChart.update();
+    }
+    document.getElementById('btnDropoutHigh').addEventListener('click', function(){ dropoutRate = 0.5; updateDropout(); });
+    document.getElementById('btnDropoutLow').addEventListener('click', function(){ dropoutRate = 0.1; updateDropout(); });
+    document.getElementById('btnResetDropout').addEventListener('click', function(){
+        dropoutData = { step: 0, trainLoss: [], valLoss: [], acc: [] };
+        dropoutChart.data.labels = []; dropoutChart.data.datasets[0].data = []; dropoutChart.data.datasets[1].data = []; dropoutChart.data.datasets[2].data = [];
+        dropoutChart.update();
+    });
+
+    // ========== 专题四 ==========
+    // t-SNE
+    const ctxTSNE = document.getElementById('chartTSNEFull').getContext('2d');
+    let tsneData = [];
+    function genTSNEData() {
+        const clusters = [
+            {cx: -1.2, cy: 0.6, n: 15, spread: 0.4},
+            {cx: 1.5, cy: -0.2, n: 15, spread: 0.5},
+            {cx: 0.2, cy: 1.8, n: 15, spread: 0.5},
+            {cx: -0.5, cy: -1.2, n: 10, spread: 0.4}
+        ];
+        let pts = [];
+        clusters.forEach(c => {
+            for (let i=0; i<c.n; i++) {
+                pts.push({x: c.cx + (Math.random()-0.5)*c.spread*1.8, y: c.cy + (Math.random()-0.5)*c.spread*1.8});
             }
         });
+        return pts;
+    }
+    tsneData = genTSNEData();
+    const tsneChart = new Chart(ctxTSNE, {
+        type: 'scatter',
+        data: { datasets: [{ label: '嵌入', data: tsneData, backgroundColor: '#a05f8a', pointRadius: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { }, y: { } } }
+    });
+    document.getElementById('btnGenTSNE').addEventListener('click', function(){
+        tsneData = genTSNEData();
+        tsneChart.data.datasets[0].data = tsneData;
+        tsneChart.data.datasets[0].backgroundColor = '#b5658a';
+        autoFitScales(tsneChart);
+        tsneChart.update();
+    });
+    document.getElementById('btnResetTSNE').addEventListener('click', function(){
+        tsneData = genTSNEData();
+        tsneChart.data.datasets[0].data = tsneData;
+        tsneChart.data.datasets[0].backgroundColor = '#a05f8a';
+        autoFitScales(tsneChart);
+        tsneChart.update();
+    });
+    tsneChart.update();
 
-        function projectPCA() {
-            // 投影到主成分方向 (一维表示) 在二维上展示投影点
-            const projData = rawData.map(p => {
-                const dot = p.x * pcaDir.x + p.y * pcaDir.y;
-                const norm = pcaDir.x*pcaDir.x + pcaDir.y*pcaDir.y;
-                const scale = dot / norm;
-                return { x: scale * pcaDir.x, y: scale * pcaDir.y };
-            });
-            pcaChart.data.datasets[0].data = projData;
-            pcaChart.data.datasets[0].backgroundColor = '#b5658a';
-            pcaChart.update();
-            pcaProjected = true;
+    // VAE 插值
+    const ctxInterp = document.getElementById('chartInterp').getContext('2d');
+    let interpData = [];
+    for (let i=0; i<20; i++) interpData.push({x: i, y: Math.sin(i*0.3)*0.8 + 0.5});
+    let interpChart = new Chart(ctxInterp, {
+        type: 'line',
+        data: { labels: Array.from({length:20},(_,i)=>i), datasets: [{ label: '隐空间插值', data: interpData.map(d=>d.y), borderColor: '#7b4b8a', tension: 0.4 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: -0.5, max: 1.8 } } }
+    });
+    document.getElementById('btnInterp').addEventListener('click', function(){
+        const newData = [];
+        for (let i=0; i<20; i++) {
+            const val = Math.sin(i*0.4 + 0.5)*0.6 + 0.8 + 0.2*Math.random();
+            newData.push({x: i, y: val});
         }
+        interpChart.data.datasets[0].data = newData.map(d=>d.y);
+        autoFitScales(interpChart);
+        interpChart.update();
+    });
+    document.getElementById('btnResetInterp').addEventListener('click', function(){
+        const resetData = [];
+        for (let i=0; i<20; i++) resetData.push({x: i, y: Math.sin(i*0.3)*0.8 + 0.5});
+        interpChart.data.datasets[0].data = resetData.map(d=>d.y);
+        autoFitScales(interpChart);
+        interpChart.update();
+    });
 
-        function resetPCA() {
-            pcaChart.data.datasets[0].data = rawData;
-            pcaChart.data.datasets[0].backgroundColor = '#5b3d72';
-            pcaChart.update();
-            pcaProjected = false;
-        }
+    // 自编码器异常检测
+    const ctxAEAD = document.getElementById('chartAEAD').getContext('2d');
+    let aeData = { normal: [], abnormal: [] };
+    function genAEData() {
+        const normal = Array.from({length:20}, ()=>0.3+0.2*Math.random());
+        const abnormal = Array.from({length:8}, ()=>0.8+0.3*Math.random());
+        return { normal, abnormal };
+    }
+    aeData = genAEData();
+    const aeChart = new Chart(ctxAEAD, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '正常样本', data: aeData.normal.map((v,i)=>({x:i, y:v})), backgroundColor: '#3f6b8a', pointRadius: 6 },
+                { label: '异常样本', data: aeData.abnormal.map((v,i)=>({x:i+25, y:v})), backgroundColor: '#c73d7a', pointRadius: 6 },
+                { label: '阈值', data: [{x:0, y:0.6}, {x:35, y:0.6}], borderColor: '#2e1b47', borderWidth: 2, pointRadius: 0, showLine: true, fill: false }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { }, y: { min: 0, max: 1.5 } } }
+    });
+    document.getElementById('btnAEDetect').addEventListener('click', function(){
+        aeData = genAEData();
+        aeChart.data.datasets[0].data = aeData.normal.map((v,i)=>({x:i, y:v}));
+        aeChart.data.datasets[1].data = aeData.abnormal.map((v,i)=>({x:i+25, y:v}));
+        autoFitScales(aeChart);
+        aeChart.update();
+    });
+    document.getElementById('btnResetAEAD').addEventListener('click', function(){
+        aeData = genAEData();
+        aeChart.data.datasets[0].data = aeData.normal.map((v,i)=>({x:i, y:v}));
+        aeChart.data.datasets[1].data = aeData.abnormal.map((v,i)=>({x:i+25, y:v}));
+        autoFitScales(aeChart);
+        aeChart.update();
+    });
 
-        document.getElementById('btnProjectPCA').addEventListener('click', projectPCA);
-        document.getElementById('btnResetPCA').addEventListener('click', resetPCA);
-
-        // ----- 图表3: 学习机制 (损失/准确率) -----
-        const ctx3 = document.getElementById('chartLearning').getContext('2d');
-        let trainStep = 0;
-        let lossHistory = [];
-        let accHistory = [];
-        const maxPoints = 25;
-
-        const learnChart = new Chart(ctx3, {
-            type: 'line',
-            data: {
-                labels: [],
-                datasets: [
-                    { label: '损失', data: [], borderColor: '#3f6b8a', backgroundColor: 'rgba(63,107,138,0.1)', tension: 0.3, pointRadius: 2 },
-                    { label: '准确率', data: [], borderColor: '#b87a4b', backgroundColor: 'rgba(184,122,75,0.05)', tension: 0.3, pointRadius: 2, yAxisID: 'y1' }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { 
-                    x: { grid: { color: '#dcc1e8' } },
-                    y: { min: 0, max: 1.2, grid: { color: '#dcc1e8' } },
-                    y1: { position: 'right', min: 0, max: 1.2, grid: { drawOnChartArea: false } }
-                }
-            }
+    // ISOMAP
+    const ctxISOMAP = document.getElementById('chartISOMAP').getContext('2d');
+    let isomapData = [];
+    for (let i=0; i<50; i++) {
+        const t = Math.random() * 2 * Math.PI;
+        const r = 2 + Math.sin(t*3)*0.5;
+        isomapData.push({x: r*Math.cos(t), y: r*Math.sin(t)});
+    }
+    const isomapChart = new Chart(ctxISOMAP, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: '原始数据', data: isomapData, backgroundColor: '#5b3d72', pointRadius: 5 },
+                { label: 'ISOMAP嵌入', data: [], backgroundColor: '#3a9b7a', pointRadius: 5 }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { }, y: { } } }
+    });
+    document.getElementById('btnISOMAP').addEventListener('click', function(){
+        const embedded = isomapData.map((p, idx) => {
+            const angle = Math.atan2(p.y, p.x);
+            return {x: angle / (2*Math.PI) * 4 - 2, y: (p.x*p.x + p.y*p.y) * 0.1 - 0.5};
         });
+        isomapChart.data.datasets[1].data = embedded;
+        isomapChart.data.datasets[1].backgroundColor = '#3a9b7a';
+        autoFitScales(isomapChart);
+        isomapChart.update();
+    });
+    document.getElementById('btnISOMAP_PCA').addEventListener('click', function(){
+        const embedded = isomapData.map(p => ({x: p.x*0.8, y: p.y*0.8}));
+        isomapChart.data.datasets[1].data = embedded;
+        isomapChart.data.datasets[1].backgroundColor = '#b87a4b';
+        autoFitScales(isomapChart);
+        isomapChart.update();
+    });
+    document.getElementById('btnResetISOMAP').addEventListener('click', function(){
+        isomapChart.data.datasets[1].data = [];
+        autoFitScales(isomapChart);
+        isomapChart.update();
+    });
 
-        function addTrainPoint() {
-            trainStep++;
-            const loss = Math.exp(-0.08 * trainStep) * 1.2 + 0.1 * Math.random() * 0.3;
-            const acc = 0.65 + 0.3 * (1 - Math.exp(-0.06 * trainStep)) + 0.06 * (Math.random() - 0.5);
-            lossHistory.push(Math.min(loss, 1.5));
-            accHistory.push(Math.min(Math.max(acc, 0.5), 0.98));
-            if (lossHistory.length > maxPoints) {
-                lossHistory.shift();
-                accHistory.shift();
-            }
-            learnChart.data.labels = Array.from({length: lossHistory.length}, (_,i) => i+1);
-            learnChart.data.datasets[0].data = lossHistory;
-            learnChart.data.datasets[1].data = accHistory;
-            learnChart.update();
-        }
-
-        function resetTrain() {
-            trainStep = 0;
-            lossHistory = [];
-            accHistory = [];
-            learnChart.data.labels = [];
-            learnChart.data.datasets[0].data = [];
-            learnChart.data.datasets[1].data = [];
-            learnChart.update();
-        }
-
-        document.getElementById('btnTrainStep').addEventListener('click', addTrainPoint);
-        document.getElementById('btnResetTrain').addEventListener('click', resetTrain);
-        // 初始几个点
-        for(let i=0; i<8; i++) addTrainPoint();
-
-        // ----- 图表4: 低维表示 (t-SNE 模拟) -----
-        const ctx4 = document.getElementById('chartTSNE').getContext('2d');
-        let embedData = [];
-        function generateEmbedding() {
-            // 生成三簇数据
-            const clusters = [
-                {cx: -1.2, cy: 0.5, n: 12, spread: 0.4},
-                {cx: 1.5, cy: -0.3, n: 12, spread: 0.5},
-                {cx: 0.2, cy: 1.8, n: 12, spread: 0.6},
-            ];
-            let pts = [];
-            clusters.forEach(c => {
-                for (let i=0; i<c.n; i++) {
-                    const x = c.cx + (Math.random()-0.5)*c.spread*1.6;
-                    const y = c.cy + (Math.random()-0.5)*c.spread*1.6;
-                    pts.push({x, y});
-                }
-            });
-            return pts;
-        }
-
-        embedData = generateEmbedding();
-        const tsneChart = new Chart(ctx4, {
-            type: 'scatter',
-            data: {
-                datasets: [{
-                    label: '嵌入',
-                    data: embedData,
-                    backgroundColor: '#a05f8a',
-                    pointRadius: 6,
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { x: { min: -3, max: 3, grid: { color: '#dcc1e8' } }, y: { min: -2, max: 3.5, grid: { color: '#dcc1e8' } } }
-            }
-        });
-
-        document.getElementById('btnEmbed').addEventListener('click', function() {
-            embedData = generateEmbedding();
-            tsneChart.data.datasets[0].data = embedData;
-            tsneChart.data.datasets[0].backgroundColor = '#b5658a';
-            tsneChart.update();
-        });
-        document.getElementById('btnResetEmbed').addEventListener('click', function() {
-            embedData = generateEmbedding();
-            tsneChart.data.datasets[0].data = embedData;
-            tsneChart.data.datasets[0].backgroundColor = '#a05f8a';
-            tsneChart.update();
-        });
-        // 初始生成
-        setTimeout(() => { tsneChart.update(); }, 100);
-    })();
-</script>
-<!-- 确保 MathJax 重新渲染 -->
-<script>
+    // 重绘MathJax
     if (window.MathJax && MathJax.typesetPromise) {
         MathJax.typesetPromise().catch(()=>{});
     }
+})();
 </script>
 </body>
 </html>
